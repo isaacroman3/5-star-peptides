@@ -1067,7 +1067,7 @@
 <script>if (Date.now() >= new Date("2026-12-01T00:00:00-08:00").getTime()) { var bfb = document.getElementById("bfBanner"); if (bfb) bfb.style.display = "none"; }</script>
 
 <div id="referralBanner" style="background:#fff;color:#000;padding:12px 16px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:700;letter-spacing:0.03em;line-height:1.5;">
-  Refer someone new and get a discount on your next order
+  Refer someone new and get $10 off your next order for each order they submit
 </div>
 
 <header>
@@ -1160,8 +1160,9 @@
   <section style="background:#111;padding:36px 0;border-top:1px solid rgba(255,255,255,0.1);border-bottom:1px solid rgba(255,255,255,0.1);">
     <div class="wrap" style="max-width:560px;text-align:center;">
       <p class="eyebrow" style="margin-bottom:10px;">Referral reward</p>
-      <h2 style="font-family:'Sora',sans-serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:8px;">Refer someone new, get a discount on your next order</h2>
-      <p style="color:rgba(255,255,255,0.6);font-size:14px;line-height:1.6;">Know someone who hasn't ordered from us yet? Have them enter your name in the "Referred by" box at checkout. Once their order goes through, you get a discount on your next order.</p>
+      <h2 style="font-family:'Sora',sans-serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:8px;">Refer someone new, get $10 off your next order</h2>
+      <p style="color:rgba(255,255,255,0.6);font-size:14px;line-height:1.6;">Know someone who hasn't ordered from us yet? Have them enter your name in the "Referred by" box at checkout. Once their order goes through, you get $10 off your next order.</p>
+      <p style="color:rgba(255,255,255,0.6);font-size:14px;line-height:1.6;margin-top:10px;"><b style="color:#fff;">How it counts:</b> you get $10 off for each order your referral submits. One order is one $10, even if it is for two people or has multiple items. If they submit separate orders, you get $10 off for each one.</p>
     </div>
   </section>
 
@@ -1273,7 +1274,7 @@
         </details>
         <details class="faq-item">
           <summary>How does the referral discount work?</summary>
-          <p>Have a new customer enter your name in the "Referred by" box at checkout. Once their order goes through, you get a discount on your next order.</p>
+          <p>Have a new customer enter your name in the "Referred by" box at checkout. Once their order goes through, you get $10 off your next order. You get $10 off for each order they submit. One order counts once, even if it is for two people or has multiple items, and separate orders each earn $10.</p>
         </details>
       </div>
     </div>
@@ -1493,7 +1494,7 @@
     {id:"tirz30",     name:"Tirzepatide",            dose:"30mg",    price:135, tag:null, maxQty:10, desc:"Lyophilized vial, single peptide. Purity: 99.96%."},
     {id:"reta30",     name:"Retatrutide",            dose:"30mg",    price:155, tag:"LOW STOCK", maxQty:1, desc:"Lyophilized vial, single peptide. Purity: 99.93%."},
     {id:"ghk50",      name:"GHK-Cu",                dose:"50mg",    price:40,  tag:(Date.now() < new Date("2026-12-01T00:00:00-08:00").getTime() ? "3RD 50% OFF" : "TOP SELLER"), maxQty:17,          desc:"Copper peptide complex, lyophilized. Purity: 99.97%."},
-    {id:"ghklotion",  name:"GHK-Cu Lotion",         dose:"2oz",     price:0,   tag:"COMING SOON", comingSoon:true, desc:"Copper peptide lotion, 2oz jar. Coming soon."},
+    {id:"ghklotion",  name:"Copper Hydro Glow",      dose:"2oz",     price:0,   tag:"COMING SOON", comingSoon:true, desc:"GHK-Cu copper peptide lotion, 2oz jar. Coming soon."},
     {id:"gluta600",   name:"Glutathione",           dose:"600mg",   price:55,  tag:null, maxQty:7,                  desc:"Antioxidant peptide, lyophilized vial. Purity: 99.95%."},
     {id:"kpv10",      name:"KPV",                   dose:"10mg",    price:40,  tag:(Date.now() < new Date("2026-12-01T00:00:00-08:00").getTime() ? "3RD 50% OFF" : null), maxQty:24,          desc:"Tripeptide, lyophilized vial. Purity: 99.95%."},
     {id:"motsc10",    name:"MOTS-c",                dose:"10mg",    price:40,  tag:null, outOfStock:true, desc:"Mitochondrial-derived peptide, lyophilized. Purity: 99.96%."},
@@ -1746,7 +1747,7 @@
       "<image href='" + JAR_IMG + "' x='5' y='12' width='150' height='131' preserveAspectRatio='none' mask='url(#" + u + "m)'/>" +
       "<g class='vl-ink'>" +
         "<text x='80' y='83' font-size='6.4' class='vl-brand'>&#9733; 5 STAR PEPS</text>" +
-        "<text x='80' y='99' font-size='" + shotFit("GHK-Cu Lotion", 12, 84) + "' class='vl-name'>GHK-Cu Lotion</text>" +
+        "<text x='80' y='99' font-size='" + shotFit("COPPER HYDRO GLOW", 12, 84) + "' class='vl-name'>COPPER HYDRO GLOW</text>" +
         "<text x='80' y='115' font-size='" + shotFit(dose, 11, 50) + "' class='vl-dose'>" + shotEsc(dose) + "</text>" +
         "<text x='80' y='125' font-size='4.6' class='vl-fine'>RESEARCH USE ONLY</text>" +
       "</g></svg>";
@@ -2749,7 +2750,7 @@ renderProducts();
         <h4>5. Returns and refunds</h4>
         <p>All sales are final. Once a vial has been opened, it cannot be returned, exchanged, or refunded. If an unopened item arrives damaged or incorrect, email <a href="mailto:support@5starpeps.com">support@5starpeps.com</a> within 7 days of delivery with your order number and photos, and we will make it right.</p>
         <h4>6. Referral discounts</h4>
-        <p>When a new customer enters your name at checkout and their order goes through, you receive a discount on your next order. Discounts have no cash value, and we may change or end the referral program at any time.</p>
+        <p>When a new customer enters your name at checkout and their order goes through, you receive $10 off your next order for each order they submit. One order counts once, even if it is for more than one person or contains multiple items, and separate submitted orders each earn $10. Discounts have no cash value, and we may change or end the referral program at any time.</p>
         <h4>7. Reviews</h4>
         <p>When you submit a review, you give us permission to display it on the site. We choose which reviews to publish.</p>
         <h4>8. Product information</h4>
