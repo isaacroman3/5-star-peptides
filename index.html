@@ -829,7 +829,8 @@
     .hs-foot{margin-top:14px; padding-top:12px;}
     .shop-filters{margin:-4px -16px 18px; padding:0 16px; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
     .shop-filters::-webkit-scrollbar{display:none;}
-    .sf-chip{flex:none; padding:10px 15px;}
+    .shop-filters{gap:5px;}
+    .sf-chip{flex:none; padding:10px 8px; font-size:10.5px; letter-spacing:0;}
   }
 
   /* ===== Round 4: motion (dotted surface, metal text, shimmer, glow borders) ===== */
@@ -1178,6 +1179,7 @@
         <button type="button" class="sf-chip" data-cat="vial" aria-pressed="false">Single vials</button>
         <button type="button" class="sf-chip" data-cat="bundle" aria-pressed="false">Bundles</button>
         <button type="button" class="sf-chip" data-cat="supply" aria-pressed="false">Supplies</button>
+        <button type="button" class="sf-chip" data-cat="reviews" aria-pressed="false">Reviews</button>
       </div>
 
       <div class="product-grid" id="productGrid"></div>
@@ -1708,6 +1710,11 @@
   document.addEventListener("click", function (e) {
     var chip = e.target && e.target.closest ? e.target.closest(".sf-chip") : null;
     if (!chip) return;
+    if (chip.getAttribute("data-cat") === "reviews") {
+      var rv = document.getElementById("reviews");
+      if (rv) rv.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     shopFilter = chip.getAttribute("data-cat") || "all";
     var chips = document.querySelectorAll(".sf-chip");
     for (var i = 0; i < chips.length; i++) {
