@@ -1510,6 +1510,8 @@
           <div><b style="color:#fff;">2.</b> Leave the memo/note blank.</div>
           <div><b style="color:#fff;">3.</b> We confirm your payment, then ship within 1 business day.</div>
         </div>
+        <a id="osText" href="sms:+18059013730" style="display:block;margin-top:12px;background:#fff;color:#0A0A0A;text-decoration:none;font-weight:700;font-size:14px;padding:13px;border-radius:4px;">Text us your payment screenshot &rarr;</a>
+        <div style="font-size:11.5px;color:rgba(255,255,255,0.5);margin-top:6px;">Opens a text to (805) 901-3730 with your order number filled in. Attach your Zelle screenshot and send.</div>
         <div style="font-size:12px;color:rgba(255,255,255,0.45);margin-top:12px;">Save your order number. Questions? support@5starpeps.com</div>
       </div>
     </div>
@@ -2359,6 +2361,7 @@
         try { fetch(STOCK_URL, {method: "POST", mode: "no-cors", keepalive: true, headers: {"Content-Type": "text/plain"}, body: JSON.stringify({items: stockItems})}); } catch (e) {}
         var osr = el("osRef"); if (osr) osr.textContent = ref;
         var osa = el("osAmt"); if (osa) osa.textContent = total;
+        var ost = el("osText"); if (ost) ost.href = "sms:+18059013730?&body=" + encodeURIComponent("Hi, this is the Zelle payment for order " + ref + " (" + total + "). Screenshot attached.");
         var succ = el("orderSuccess"); if (succ) { succ.style.display = "block"; try { succ.scrollIntoView({behavior: "smooth", block: "center"}); } catch (e2) {} }
       } else {
         btn.textContent = "Submit Order"; btn.disabled = false;
