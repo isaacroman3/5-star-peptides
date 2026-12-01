@@ -2235,7 +2235,7 @@
   var DD_MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   var ddView = null;
   function ddStart() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1); }
-  function ddEnd() { var s0 = ddStart(); return new Date(s0.getFullYear(), s0.getMonth() + 1, 0); }
+  function ddEnd() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate() + 14); }
   function ddFmt(d) { return DD_DAYS[d.getDay()] + ", " + DD_MON[d.getMonth()].slice(0, 3) + " " + d.getDate() + ", " + d.getFullYear(); }
   function ddClose() { var ov = document.getElementById("ddOverlay"); if (ov) ov.parentNode.removeChild(ov); }
   function ddRender() {
@@ -2260,7 +2260,7 @@
       else if (dow === 1 || dow === 4) h += '<div title="Not available" style="padding:10px 0;font-size:13px;color:rgba(255,255,255,0.28);text-decoration:line-through;border:1px dashed rgba(255,255,255,0.12);border-radius:4px;">' + d + '</div>';
       else h += '<div style="padding:10px 0;font-size:13px;color:rgba(255,255,255,0.2);">' + d + '</div>';
     }
-    h += '</div><div style="font-size:11.5px;color:rgba(255,255,255,0.5);margin-top:10px;text-align:center;">Local delivery is available on Mondays and Thursdays only.</div>' +
+    h += '</div><div style="font-size:11.5px;color:rgba(255,255,255,0.5);margin-top:10px;text-align:center;">Local delivery is available on Mondays and Thursdays, up to 2 weeks out.</div>' +
       '<button type="button" data-dd="close" style="width:100%;margin-top:12px;background:transparent;border:1px solid rgba(255,255,255,0.3);color:#fff;border-radius:4px;padding:10px;font-weight:600;font-size:13px;cursor:pointer;">Cancel</button>';
     box.innerHTML = h;
   }
