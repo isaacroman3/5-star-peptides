@@ -1426,11 +1426,8 @@
           <div id="zipMsg" style="font-size:12px;margin-top:5px;"></div>
           <div id="deliveryDayWrap" style="display:none;margin-top:12px;">
             <label style="font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:rgba(255,255,255,0.45);display:block;margin-bottom:6px;">Local delivery day</label>
-            <div style="display:flex;gap:8px;">
-              <button type="button" class="dd-opt" data-day="Monday">Monday</button>
-              <button type="button" class="dd-opt" data-day="Thursday">Thursday</button>
-            </div>
-            <div id="deliveryDayMsg" style="font-size:12px;margin-top:6px;color:rgba(255,255,255,0.5);">Pick the day you want your order delivered.</div>
+            <button type="button" id="ddPick" class="dd-opt" style="width:100%;">Choose a delivery date (Mon or Thu)</button>
+            <div id="deliveryDayMsg" style="font-size:12px;margin-top:6px;color:rgba(255,255,255,0.5);">Pick the Monday or Thursday you want your order delivered.</div>
           </div>
         </div>
         <div style="margin-bottom:10px;">
@@ -2223,19 +2220,80 @@
     var local = isLocalZip((zip || "").trim());
     w.style.display = local ? "block" : "none";
     if (!local) deliveryDay = "";
-    var opts = w.querySelectorAll(".dd-opt");
-    for (var i = 0; i < opts.length; i++) opts[i].classList.toggle("on", opts[i].getAttribute("data-day") === deliveryDay);
+    var pk = document.getElementById("ddPick");
+    if (pk) {
+      pk.classList.toggle("on", !!deliveryDay);
+      pk.textContent = deliveryDay ? deliveryDay : "Choose a delivery date (Mon or Thu)";
+    }
     var m = document.getElementById("deliveryDayMsg");
     if (m) {
       m.style.color = deliveryDay ? "#6ee7b7" : "rgba(255,255,255,0.5)";
-      m.textContent = deliveryDay ? "We'll deliver your order on a " + deliveryDay + "." : "Pick the day you want your order delivered.";
+      m.textContent = deliveryDay ? "We'll deliver your order on " + deliveryDay + ". Tap the date to change it." : "Pick the Monday or Thursday you want your order delivered.";
     }
   }
+  var DD_DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var DD_MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var ddView = null;
+  function ddStart() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1); }
+  function ddEnd() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate() + 60); }
+  function ddFmt(d) { return DD_DAYS[d.getDay()] + ", " + DD_MON[d.getMonth()].slice(0, 3) + " " + d.getDate() + ", " + d.getFullYear(); }
+  function ddClose() { var ov = document.getElementById("ddOverlay"); if (ov) ov.parentNode.removeChild(ov); }
+  function ddRender() {
+    var ov = document.getElementById("ddOverlay"); if (!ov) return;
+    var box = ov.firstChild, y = ddView.getFullYear(), mo = ddView.getMonth();
+    var start = ddStart(), end = ddEnd(), first = new Date(y, mo, 1), days = new Date(y, mo + 1, 0).getDate();
+    var canPrev = new Date(y, mo, 1) > new Date(start.getFullYear(), start.getMonth(), 1);
+    var canNext = new Date(y, mo + 1, 1) <= end;
+    var h = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
+      '<button type="button" data-dd="prev" ' + (canPrev ? "" : "disabled ") + 'style="width:36px;height:36px;border:1px solid rgba(255,255,255,0.3);background:transparent;color:#fff;border-radius:4px;font-size:18px;cursor:pointer;' + (canPrev ? "" : "opacity:0.25;cursor:default;") + '">&lsaquo;</button>' +
+      '<div style="font-weight:700;font-size:15px;color:#fff;">' + DD_MON[mo] + ' ' + y + '</div>' +
+      '<button type="button" data-dd="next" ' + (canNext ? "" : "disabled ") + 'style="width:36px;height:36px;border:1px solid rgba(255,255,255,0.3);background:transparent;color:#fff;border-radius:4px;font-size:18px;cursor:pointer;' + (canNext ? "" : "opacity:0.25;cursor:default;") + '">&rsaquo;</button></div>' +
+      '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-family:var(--mono);font-size:10px;color:rgba(255,255,255,0.45);margin-bottom:4px;">';
+    for (var w = 0; w < 7; w++) h += '<div>' + DD_DAYS[w].slice(0, 3).toUpperCase() + '</div>';
+    h += '</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;">';
+    for (var b = 0; b < first.getDay(); b++) h += '<div></div>';
+    for (var d = 1; d <= days; d++) {
+      var dt = new Date(y, mo, d), dow = dt.getDay();
+      var ok = (dow === 1 || dow === 4) && dt >= start && dt <= end;
+      var sel = deliveryDay && ddFmt(dt) === deliveryDay;
+      if (ok) h += '<button type="button" data-dd="pick" data-y="' + y + '" data-m="' + mo + '" data-d="' + d + '" style="padding:10px 0;border-radius:4px;border:1px solid ' + (sel ? '#fff' : 'rgba(255,255,255,0.45)') + ';background:' + (sel ? '#fff' : '#1c1c1c') + ';color:' + (sel ? '#0A0A0A' : '#fff') + ';font-weight:700;font-size:14px;cursor:pointer;">' + d + '</button>';
+      else h += '<div style="padding:10px 0;font-size:13px;color:rgba(255,255,255,0.2);">' + d + '</div>';
+    }
+    h += '</div><div style="font-size:11.5px;color:rgba(255,255,255,0.5);margin-top:10px;text-align:center;">Local delivery is available on Mondays and Thursdays only.</div>' +
+      '<button type="button" data-dd="close" style="width:100%;margin-top:12px;background:transparent;border:1px solid rgba(255,255,255,0.3);color:#fff;border-radius:4px;padding:10px;font-weight:600;font-size:13px;cursor:pointer;">Cancel</button>';
+    box.innerHTML = h;
+  }
+  function ddOpen() {
+    ddClose();
+    var s0 = ddStart();
+    ddView = new Date(s0.getFullYear(), s0.getMonth(), 1);
+    var ov = document.createElement("div");
+    ov.id = "ddOverlay";
+    ov.style.cssText = "position:fixed;left:0;top:0;right:0;bottom:0;z-index:100000;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;padding:16px;";
+    var box = document.createElement("div");
+    box.style.cssText = "width:100%;max-width:340px;background:#111;border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:16px;font-family:var(--body);";
+    ov.appendChild(box);
+    document.body.appendChild(ov);
+    ddRender();
+  }
   document.addEventListener("click", function (e) {
-    var o = e.target && e.target.closest ? e.target.closest(".dd-opt") : null;
-    if (!o) return;
-    deliveryDay = o.getAttribute("data-day") || "";
-    syncDeliveryDay((document.getElementById("orderZip") || {}).value || "");
+    var t = e.target && e.target.closest ? e.target : null;
+    if (!t) return;
+    if (t.closest("#ddPick")) { ddOpen(); return; }
+    var ov = document.getElementById("ddOverlay");
+    if (!ov) return;
+    if (t === ov) { ddClose(); return; }
+    var btn = t.closest("[data-dd]");
+    if (!btn || !ov.contains(btn) || btn.disabled) return;
+    var act = btn.getAttribute("data-dd");
+    if (act === "close") ddClose();
+    else if (act === "prev") { ddView = new Date(ddView.getFullYear(), ddView.getMonth() - 1, 1); ddRender(); }
+    else if (act === "next") { ddView = new Date(ddView.getFullYear(), ddView.getMonth() + 1, 1); ddRender(); }
+    else if (act === "pick") {
+      deliveryDay = ddFmt(new Date(+btn.getAttribute("data-y"), +btn.getAttribute("data-m"), +btn.getAttribute("data-d")));
+      ddClose();
+      syncDeliveryDay((document.getElementById("orderZip") || {}).value || "");
+    }
   });
 
   function checkZip(zip) {
@@ -2294,7 +2352,7 @@
     if (!name || !email || !address || !city || !state) { alert("Please fill in your name, email, street address, city, and state."); return; }
     if (isLocalZip(zip) && !deliveryDay) {
       var ddm = el("deliveryDayMsg");
-      if (ddm) { ddm.style.color = "#ff8f8f"; ddm.textContent = "Please pick a delivery day: Monday or Thursday."; }
+      if (ddm) { ddm.style.color = "#ff8f8f"; ddm.textContent = "Please pick a delivery date (a Monday or Thursday)."; }
       var ddw = el("deliveryDayWrap");
       if (ddw) { ddw.style.display = "block"; try { ddw.scrollIntoView({behavior: "smooth", block: "center"}); } catch (e3) {} }
       return;
