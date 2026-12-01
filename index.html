@@ -1062,28 +1062,6 @@
   &#11088; Starting in <span id="countTarget">15 days</span>, 805 area delivery will be <span style="color:#a3160f;">$5</span> &mdash; free delivery ends soon: <span id="countdownClock">--</span>
 </div>
 
-<script>(function(){
-  var END = new Date("2026-12-01T00:00:00-08:00").getTime();
-  var bfb = document.getElementById("bfBanner"), clk = document.getElementById("cmClock");
-  function p(n){ return (n < 10 ? "0" : "") + n; }
-  function tick(){
-    var clk2 = document.getElementById("cmClock2"), low = document.getElementById("cmLower");
-    var left = END - Date.now();
-    if (left <= 0) {
-      if (bfb) bfb.style.display = "none";
-      if (low) low.style.display = "none";
-      if (window.__cmTimer) { clearInterval(window.__cmTimer); window.__cmTimer = null; try { if (typeof cart !== "undefined" && Object.keys(cart).length === 0) location.reload(); } catch(e){} }
-      return;
-    }
-    var s = Math.floor(left / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
-    if (clk) clk.textContent = p(h) + ":" + p(m) + ":" + p(sec);
-    if (clk2) clk2.textContent = p(h) + ":" + p(m) + ":" + p(sec);
-  }
-  tick();
-  document.addEventListener("DOMContentLoaded", tick);
-  if (END - Date.now() > 0) window.__cmTimer = setInterval(tick, 1000);
-})();</script>
-
 <div id="referralBanner" style="background:#fff;color:#000;padding:12px 16px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:700;letter-spacing:0.03em;line-height:1.5;">
   Refer someone new and get $10 off your next order for each new person you refer
 </div>
@@ -1156,11 +1134,19 @@
     </div>
   </div>
 
-  <!-- ===================== CYBER MONDAY ===================== -->
-  <div id="cmLower" style="background:#1456d6;color:#fff;padding:10px 14px;text-align:center;font-family:'IBM Plex Mono',monospace;line-height:1.4;">
-    <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;opacity:0.9;margin-bottom:2px;">CYBER MONDAY</div>
-    <div style="font-size:13px;font-weight:800;letter-spacing:0.01em;margin-bottom:3px;">10% off everything, prices already marked down</div>
-    <div style="font-size:11px;font-weight:700;letter-spacing:0.02em;">Ends in <span id="cmClock2" style="background:#fff;color:#1456d6;padding:1px 6px;border-radius:3px;">--</span> &middot; tonight at midnight</div>
+  <!-- ===================== REVIEWS STRIP ===================== -->
+  <div id="rvStrip" style="padding:22px 0 8px;">
+    <div style="max-width:1100px;margin:0 auto;padding:0 20px;">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.12em;color:rgba(255,255,255,0.5);text-transform:uppercase;">What customers say</div>
+        <a href="#reviews" style="font-size:12px;color:rgba(255,255,255,0.7);text-decoration:underline;">See all reviews</a>
+      </div>
+      <div style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;">
+      <div style="flex:0 0 78%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;"><p style="color:rgba(255,255,255,0.85);font-size:13.5px;line-height:1.45;margin:0 0 8px;">Order was fast and easy, best customer service and very knowledgeable of all products listed. 10/10 recommend.</p><div style="font-family:var(--mono);font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.05em;">Andres</div></div>
+      <div style="flex:0 0 78%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;"><p style="color:rgba(255,255,255,0.85);font-size:13.5px;line-height:1.45;margin:0 0 8px;">Great customer service that helps you through every step of the process.</p><div style="font-family:var(--mono);font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.05em;">Sean</div></div>
+      <div style="flex:0 0 78%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;"><p style="color:rgba(255,255,255,0.85);font-size:13.5px;line-height:1.45;margin:0 0 8px;">Five stars for both product quality and customer care.</p><div style="font-family:var(--mono);font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.05em;">Becca</div></div>
+      </div>
+    </div>
   </div>
 
   <!-- ===================== SHOP ===================== -->
@@ -1540,7 +1526,7 @@
     {id:"starter30",   name:"Max Pack",      dose:"Bundle",  price:180, desc:"Reta 30mg + Bac Water + needles + alcohol wipes. Our biggest bundle. Purity: 99.93%."},
     {id:"hgh",        name:"HGH",                   dose:"36IU", price:50, desc:"Lyophilized vial. Purity: 99.94%."},
     {id:"semax10",    name:"Semax",                  dose:"10mg",    price:40,  tag:null, maxQty:8, desc:"Lyophilized vial. Purity: 99.95%."},
-    {id:"nad600",     name:"NAD+",                   dose:"600mg",   price:40,  tag:"NEW", maxQty:10, desc:"NAD+ lyophilized vial, for laboratory research."},
+    {id:"nad500",     name:"NAD+",                   dose:"500mg",   price:50,  tag:"NEW", maxQty:10, desc:"NAD+ lyophilized vial, for laboratory research."},
     {id:"bigt250",    name:"The Big T",             dose:"250mg/10mL", price:100, desc:"Multi-dose vial. Purity: 99.94%."},
     {id:"bac3",       name:"Bacteriostatic Water",  dose:"3mL",     price:10,  tag:null, maxQty:27,          desc:"Sterile, for reconstitution."},
     {id:"bac10",      name:"Bacteriostatic Water",  dose:"10mL",    price:15,  tag:null, maxQty:21, desc:"Sterile, for reconstitution."}
