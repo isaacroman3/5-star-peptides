@@ -2527,7 +2527,7 @@ function applyStock(data) {
       var n = Number(data[p.id]);
       if (isNaN(n)) continue;
       if (n <= 0) { p.outOfStock = true; p.maxQty = 0; }
-      else { p.outOfStock = false; p.maxQty = n; }
+      else { p.outOfStock = false; p.maxQty = n; if (n < 5 && !p.comingSoon && !p.preOrder) p.tag = "LOW STOCK"; }
     }
     for (var pk in PACK_STOCK) { var pp = getProduct(pk), pb = getProduct(PACK_STOCK[pk]); if (pp && pb && data[PACK_STOCK[pk]] !== undefined) pp.outOfStock = !!pb.outOfStock; }
 renderProducts();
