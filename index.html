@@ -2235,7 +2235,7 @@
   var DD_MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   var ddView = null;
   function ddStart() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1); }
-  function ddEnd() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate() + 60); }
+  function ddEnd() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth() + 1, t.getDate()); }
   function ddFmt(d) { return DD_DAYS[d.getDay()] + ", " + DD_MON[d.getMonth()].slice(0, 3) + " " + d.getDate() + ", " + d.getFullYear(); }
   function ddClose() { var ov = document.getElementById("ddOverlay"); if (ov) ov.parentNode.removeChild(ov); }
   function ddRender() {
