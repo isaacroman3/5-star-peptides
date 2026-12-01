@@ -1069,16 +1069,20 @@
   var bfb = document.getElementById("bfBanner"), clk = document.getElementById("cmClock");
   function p(n){ return (n < 10 ? "0" : "") + n; }
   function tick(){
+    var clk2 = document.getElementById("cmClock2"), low = document.getElementById("cmLower");
     var left = END - Date.now();
     if (left <= 0) {
       if (bfb) bfb.style.display = "none";
+      if (low) low.style.display = "none";
       if (window.__cmTimer) { clearInterval(window.__cmTimer); window.__cmTimer = null; try { if (typeof cart !== "undefined" && Object.keys(cart).length === 0) location.reload(); } catch(e){} }
       return;
     }
     var s = Math.floor(left / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
     if (clk) clk.textContent = p(h) + ":" + p(m) + ":" + p(sec);
+    if (clk2) clk2.textContent = p(h) + ":" + p(m) + ":" + p(sec);
   }
   tick();
+  document.addEventListener("DOMContentLoaded", tick);
   if (END - Date.now() > 0) window.__cmTimer = setInterval(tick, 1000);
 })();</script>
 
@@ -1176,7 +1180,14 @@
     </div>
   </section>
 
-  <!-- ===================== REFERRAL ===================== -->
+  <!-- ===================== CYBER MONDAY ===================== -->
+  <div id="cmLower" style="background:#c1121f;color:#fff;padding:22px 16px;text-align:center;font-family:'IBM Plex Mono',monospace;line-height:1.5;">
+    <div style="font-size:12px;font-weight:700;letter-spacing:0.12em;opacity:0.9;margin-bottom:6px;">CYBER MONDAY</div>
+    <div style="font-size:18px;font-weight:800;letter-spacing:0.02em;margin-bottom:6px;">10% off everything, prices already marked down</div>
+    <div style="font-size:13px;font-weight:700;letter-spacing:0.03em;">Ends in <span id="cmClock2" style="background:#fff;color:#c1121f;padding:2px 8px;border-radius:3px;">--</span> &middot; tonight at midnight</div>
+  </div>
+
+  <!-- ===================== REFERRAL =====================
   <section style="background:#111;padding:36px 0;border-top:1px solid rgba(255,255,255,0.1);border-bottom:1px solid rgba(255,255,255,0.1);">
     <div class="wrap" style="max-width:560px;text-align:center;">
       <p class="eyebrow" style="margin-bottom:10px;">Referral reward</p>
