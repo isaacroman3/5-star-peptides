@@ -1062,9 +1062,25 @@
 </div>
 
 <div id="bfBanner" style="background:#000;color:#fff;border-bottom:1px solid rgba(255,255,255,0.25);padding:12px 16px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:700;letter-spacing:0.03em;line-height:1.5;">
-  BLACK FRIDAY: 10% off everything, prices already marked down. Ends today at 5 PM
+  CYBER MONDAY: 10% off everything, prices already marked down. Ends in <span id="cmClock">--</span>
 </div>
-<script>if (Date.now() >= new Date("2026-11-30T17:00:00-08:00").getTime()) { var bfb = document.getElementById("bfBanner"); if (bfb) bfb.style.display = "none"; }</script>
+<script>(function(){
+  var END = new Date("2026-12-01T00:00:00-08:00").getTime();
+  var bfb = document.getElementById("bfBanner"), clk = document.getElementById("cmClock");
+  function p(n){ return (n < 10 ? "0" : "") + n; }
+  function tick(){
+    var left = END - Date.now();
+    if (left <= 0) {
+      if (bfb) bfb.style.display = "none";
+      if (window.__cmTimer) { clearInterval(window.__cmTimer); window.__cmTimer = null; try { if (typeof cart !== "undefined" && Object.keys(cart).length === 0) location.reload(); } catch(e){} }
+      return;
+    }
+    var s = Math.floor(left / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    if (clk) clk.textContent = p(h) + ":" + p(m) + ":" + p(sec);
+  }
+  tick();
+  if (END - Date.now() > 0) window.__cmTimer = setInterval(tick, 1000);
+})();</script>
 
 <div id="referralBanner" style="background:#fff;color:#000;padding:12px 16px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:700;letter-spacing:0.03em;line-height:1.5;">
   Refer someone new and get $10 off your next order for each new person you refer
@@ -1548,7 +1564,7 @@
   }
 
   var NO_DISCOUNT_IDS = ["bac3", "bac10", "bigt250"];
-  var SITEWIDE_END = new Date("2026-11-30T17:00:00-08:00");
+  var SITEWIDE_END = new Date("2026-12-01T00:00:00-08:00");
   function sitewideRate() { return Date.now() < SITEWIDE_END.getTime() ? 0.10 : 0; }
   var CODE_ONLY = { "AAA": ["reta10", "reta20", "reta30"] };
   var appliedCodeName = "";
