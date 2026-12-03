@@ -2375,7 +2375,7 @@
     btn.textContent = "Sending...";
     btn.disabled = true;
     var needsLabel = !(zip.length === 5 && AREA_805.indexOf(zip) !== -1);
-    var payload = JSON.stringify({delivery_method: needsLabel ? "SHIP - LABEL NEEDED" : "LOCAL DELIVERY - NO LABEL", delivery_day: needsLabel ? "N/A - shipped" : deliveryDay, name:name, email:email, phone:phone, address:address, city:city, state:state, zip:zip, full_address:fullAddress, order_reference:ref, referred_by: referredBy || "None", total:total, items:items, shipping: shippingFee(zip.length === 5 ? zip : "")===0?"Free":"$" + shippingFee(zip.length === 5 ? zip : ""), mixing_service: mixingService ? "Yes x" + mixingQty + " +$" + (5 * mixingQty) : "No", prefill_needles: prefillService ? "Yes x" + prefillQty + " +$" + (10 * prefillQty) : "No", message:"New order from 5starpeps.com"});
+    var payload = JSON.stringify({delivery_method: needsLabel ? "SHIP - LABEL NEEDED" : "LOCAL DELIVERY - NO LABEL", delivery_day: needsLabel ? "N/A - shipped" : deliveryDay, name:name, email:email, phone:phone, address:address, city:city, state:state, zip:zip, full_address:fullAddress, order_reference:ref, referred_by: referredBy || "None", discount_code: appliedCodeName || "None", total:total, items:items, shipping: shippingFee(zip.length === 5 ? zip : "")===0?"Free":"$" + shippingFee(zip.length === 5 ? zip : ""), mixing_service: mixingService ? "Yes x" + mixingQty + " +$" + (5 * mixingQty) : "No", prefill_needles: prefillService ? "Yes x" + prefillQty + " +$" + (10 * prefillQty) : "No", message:"New order from 5starpeps.com"});
     var xhr = new XMLHttpRequest();
     xhr.open("POST", "https://formspree.io/f/xdavkqbe", true);
     xhr.setRequestHeader("Content-Type", "application/json");
@@ -2436,7 +2436,7 @@
   });
 
 
-  var DISCOUNT_CODES = { "MONI": 0.20, "STAR10": 0.10 };
+  var DISCOUNT_CODES = { "MONI": 0.20, "STAR10": 0.10, "MA1": 0 };
   var BF_END = new Date("2026-11-30T17:00:00-08:00");
   var appliedDiscount = 0;
 
@@ -2448,7 +2448,7 @@
       appliedDiscount = DISCOUNT_CODES[code];
       appliedCodeName = code;
       var scope = CODE_ONLY[code] ? " on Retatrutide only." : " off.";
-      msg.innerHTML = "<span style='color:#6ee7b7;'>Code applied! " + Math.round(appliedDiscount * 100) + "%" + (CODE_ONLY[code] ? " off" : "") + scope + "</span>";
+      msg.innerHTML = appliedDiscount > 0 ? "<span style='color:#6ee7b7;'>Code applied! " + Math.round(appliedDiscount * 100) + "%" + (CODE_ONLY[code] ? " off" : "") + scope + "</span>" : "<span style='color:#6ee7b7;'>Code applied!</span>";
       renderCart();
     } else {
       appliedDiscount = 0;
