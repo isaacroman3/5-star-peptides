@@ -2234,6 +2234,8 @@
   var DD_DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   var DD_MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   var ddView = null;
+  var DD_BLOCKED = ["2026-12-10"];
+  function ddKey(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function ddStart() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1); }
   function ddEnd() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate() + 14); }
   function ddFmt(d) { return DD_DAYS[d.getDay()] + ", " + DD_MON[d.getMonth()].slice(0, 3) + " " + d.getDate() + ", " + d.getFullYear(); }
@@ -2254,7 +2256,7 @@
     for (var b = 0; b < first.getDay(); b++) h += '<div></div>';
     for (var d = 1; d <= days; d++) {
       var dt = new Date(y, mo, d), dow = dt.getDay();
-      var ok = (dow === 1 || dow === 4) && dt >= start && dt <= end;
+      var ok = (dow === 1 || dow === 4) && dt >= start && dt <= end && DD_BLOCKED.indexOf(ddKey(dt)) === -1;
       var sel = deliveryDay && ddFmt(dt) === deliveryDay;
       if (ok) h += '<button type="button" data-dd="pick" data-y="' + y + '" data-m="' + mo + '" data-d="' + d + '" style="padding:10px 0;border-radius:4px;border:1px solid ' + (sel ? '#fff' : 'rgba(255,255,255,0.45)') + ';background:' + (sel ? '#fff' : '#1c1c1c') + ';color:' + (sel ? '#0A0A0A' : '#fff') + ';font-weight:700;font-size:14px;cursor:pointer;">' + d + '</button>';
       else if (dow === 1 || dow === 4) h += '<div title="Not available" style="padding:10px 0;font-size:13px;color:rgba(255,255,255,0.28);text-decoration:line-through;border:1px dashed rgba(255,255,255,0.12);border-radius:4px;">' + d + '</div>';
