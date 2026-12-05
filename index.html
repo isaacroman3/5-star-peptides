@@ -4,6 +4,8 @@
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W4P8BZCG"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());</script>
 <meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Open Graph / Link Preview -->
   <meta property="og:type" content="website">
@@ -2353,6 +2355,7 @@
     name = name.trim(); email = email.trim(); zip = zip.trim(); address = address.trim();
     if (ref.indexOf(".") !== -1) { ref = "5SP-" + Math.floor(1000 + Math.random() * 9000); sessionRef = ref; var re2 = el("orderRef"); if (re2) re2.textContent = ref; }
     if (!name || !email || !address || !city || !state) { alert("Please fill in your name, email, street address, city, and state."); return; }
+    if (window.__siteStale) { alert("We just updated the site. Please refresh this page, then place your order again so your prices and shipping are correct."); return; }
     if (isLocalZip(zip) && !deliveryDay) {
       var ddm = el("deliveryDayMsg");
       if (ddm) { ddm.style.color = "#ff8f8f"; ddm.textContent = "Please pick a delivery date (a Monday or Thursday)."; }
@@ -2985,6 +2988,30 @@ renderProducts();
       if (s) { s.classList.add("reveal"); io.observe(s); }
     });
   } catch (err) {}
+})();
+</script>
+<script>
+var SITE_VERSION = "2026-12-04a";
+(function () {
+  function check() {
+    try {
+      fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
+        var m = t.match(/var SITE_VERSION = "([^"]+)"/);
+        if (!m || m[1] === SITE_VERSION) return;
+        window.__siteStale = true;
+        var empty = true;
+        try { empty = cartTotal() === 0; } catch (e) {}
+        var k = "fsp_reloaded_" + m[1], did = false;
+        try { did = sessionStorage.getItem(k); } catch (e) {}
+        if (empty && !did) {
+          try { sessionStorage.setItem(k, "1"); } catch (e) {}
+          location.replace(location.pathname + "?v=" + encodeURIComponent(m[1]) + location.hash);
+        }
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  check();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
 })();
 </script>
 </body>
