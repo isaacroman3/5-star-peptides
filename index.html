@@ -759,13 +759,13 @@
   }
 
   /* ===== Reviews strip ===== */
-  #reviewList.rv-marquee{display:block !important; overflow:hidden;
+  #reviewList.rv-marquee{display:block !important; overflow:hidden; contain:layout paint;
     -webkit-mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
     mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);}
-  .rv-track{display:flex; gap:14px; width:max-content; animation:rvScroll var(--rv-dur,40s) linear infinite;}
+  .rv-track{display:flex; gap:14px; width:max-content; animation:rvScroll var(--rv-dur,40s) linear infinite; will-change:transform; transform:translate3d(0,0,0); backface-visibility:hidden; -webkit-backface-visibility:hidden;}
   .rv-track > div{width:300px; flex:none;}
-  .rv-marquee:hover .rv-track{animation-play-state:paused;}
-  @keyframes rvScroll{to{transform:translateX(calc(-50% - 7px));}}
+  @media (hover:hover){ .rv-marquee:hover .rv-track{animation-play-state:paused;} }
+  @keyframes rvScroll{from{transform:translate3d(0,0,0);} to{transform:translate3d(calc(-50% - 7px),0,0);}}
   @media (prefers-reduced-motion: reduce){
     #reviewList.rv-marquee{overflow-x:auto; -webkit-mask-image:none; mask-image:none;}
     .rv-track{animation:none;}
