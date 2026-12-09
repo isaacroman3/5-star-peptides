@@ -1496,7 +1496,7 @@
     {id:"tirz30",     name:"Tirzepatide",            dose:"30mg",    price:135, tag:null, maxQty:10, desc:"Lyophilized vial, single peptide. Purity: 99.96%."},
     {id:"reta30",     name:"Retatrutide",            dose:"30mg",    price:155, tag:null, maxQty:1, desc:"Lyophilized vial, single peptide. Purity: 99.93%."},
     {id:"ghk50",      name:"GHK-Cu",                dose:"50mg",    price:40,  tag:(Date.now() < new Date("2026-11-30T17:00:00-08:00").getTime() ? "3RD 50% OFF" : "BEST SELLER"), maxQty:17,          desc:"Copper peptide complex, lyophilized. Purity: 99.97%."},
-    {id:"ghklotion",  name:"Copper Peptide Hydro Gel", dose:"2oz",     price:55,  tag:"PRE-ORDER", preOrder:true, desc:"GHK-Cu copper peptide lotion, 2oz jar. Pre-order now. Estimated ship time: about 1 month."},
+    {id:"ghklotion",  name:"Copper Peptide Hydro Gel", dose:"2oz",     price:55,  tag:"PRE-ORDER", preOrder:true, desc:"GHK-Cu copper peptide gel, 2oz jar. Pre-order now. Estimated ship time: about 1 month."},
     {id:"gluta600",   name:"Glutathione",           dose:"600mg",   price:55,  tag:null, maxQty:7,                  desc:"Antioxidant peptide, lyophilized vial. Purity: 99.95%."},
     {id:"kpv10",      name:"KPV",                   dose:"10mg",    price:40,  tag:(Date.now() < new Date("2026-11-30T17:00:00-08:00").getTime() ? "3RD 50% OFF" : "BEST SELLER"), maxQty:24,          desc:"Tripeptide, lyophilized vial. Purity: 99.95%."},
     {id:"motsc10",    name:"MOTS-c",                dose:"10mg",    price:40,  tag:null, outOfStock:true, desc:"Mitochondrial-derived peptide, lyophilized. Purity: 99.96%."},
@@ -1510,7 +1510,7 @@
     {id:"starter30",   name:"Max Pack",      dose:"Bundle",  price:180, desc:"Reta 30mg + Bac Water + needles + alcohol wipes. Our biggest bundle. Purity: 99.93%."},
     {id:"hgh",        name:"HGH",                   dose:"36IU", price:50, desc:"Lyophilized vial. Purity: 99.94%."},
     {id:"semax10",    name:"Semax",                  dose:"10mg",    price:40,  tag:null, maxQty:8, desc:"Lyophilized vial. Purity: 99.95%."},
-    {id:"nad500",     name:"NAD+",                   dose:"500mg",   price:50,  tag:"NEW", maxQty:10, desc:"NAD+ lyophilized vial, for laboratory research."},
+    {id:"nad500",     name:"NAD+",                   dose:"500mg",   price:50,  tag:"NEW", noCoa:true, maxQty:10, desc:"NAD+ lyophilized vial, for laboratory research."},
     {id:"bigt250",    name:"The Big T",             dose:"250mg/10mL", price:100, desc:"Multi-dose vial. Purity: 99.94%."},
     {id:"bac3",       name:"Bacteriostatic Water",  dose:"3mL",     price:10,  tag:null, maxQty:27,          desc:"Sterile, for reconstitution."},
     {id:"bac10",      name:"Bacteriostatic Water",  dose:"10mL",    price:15,  tag:null, maxQty:21, desc:"Sterile, for reconstitution."}
@@ -1912,8 +1912,8 @@
 
           // 3rd party tested badge
           testedWrap.innerHTML = "";
-          stars.style.display = (prod.comingSoon || prod.preOrder) ? "none" : "";
-          if (prod.id !== "needle25" && !prod.comingSoon && !prod.preOrder) {
+          stars.style.display = (prod.comingSoon || prod.preOrder || prod.noCoa) ? "none" : "";
+          if (prod.id !== "needle25" && !prod.comingSoon && !prod.preOrder && !prod.noCoa) {
             var tested = document.createElement("div");
             tested.style.cssText = "display:inline-flex;align-items:center;gap:6px;margin-top:7px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);border-radius:4px;padding:4px 9px;";
             tested.innerHTML = "<span style='font-size:11px;'>&#9679;</span><span style='font-family:IBM Plex Mono,monospace;font-size:10.5px;font-weight:600;letter-spacing:0.05em;color:rgba(255,255,255,0.85);text-transform:uppercase;'>3rd Party Tested</span>";
