@@ -1590,7 +1590,7 @@
   var NO_DISCOUNT_IDS = ["bac3", "bac10", "bigt250"];
   var SITEWIDE_END = new Date("2026-12-01T00:00:00-08:00");
   var FLASH_START = new Date("2026-12-21T17:00:00-08:00");
-  var FLASH_END = new Date("2026-12-21T19:00:00-08:00");
+  var FLASH_END = new Date("2026-12-21T20:00:00-08:00");
   function flashActive() { var t = Date.now(); return t >= FLASH_START.getTime() && t < FLASH_END.getTime(); }
   function sitewideRate() { return flashActive() ? 0.25 : (Date.now() < SITEWIDE_END.getTime() ? 0.10 : 0); }
   var CODE_ONLY = { "AAA": ["reta10", "reta20", "reta30"] };
