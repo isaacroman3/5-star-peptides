@@ -1589,7 +1589,10 @@
 
   var NO_DISCOUNT_IDS = ["bac3", "bac10", "bigt250"];
   var SITEWIDE_END = new Date("2026-12-01T00:00:00-08:00");
-  function sitewideRate() { return Date.now() < SITEWIDE_END.getTime() ? 0.10 : 0; }
+  var FLASH_START = new Date("2026-12-21T17:00:00-08:00");
+  var FLASH_END = new Date("2026-12-21T21:00:00-08:00");
+  function flashActive() { var t = Date.now(); return t >= FLASH_START.getTime() && t < FLASH_END.getTime(); }
+  function sitewideRate() { return flashActive() ? 0.25 : (Date.now() < SITEWIDE_END.getTime() ? 0.10 : 0); }
   var CODE_ONLY = { "AAA": ["reta10", "reta20", "reta30"] };
   var appliedCodeName = "";
   var RETA_IDS = ["reta10", "reta20", "reta30", "starter", "starter20", "starter30"];
@@ -2171,7 +2174,7 @@
     if (discRow) discRow.style.display = discount > 0 ? "flex" : "none";
     if (discAmt) discAmt.textContent = "-$" + discount;
     var discLabel = document.getElementById("discountLabel");
-    if (discLabel) discLabel.textContent = appliedCodeName ? "Discount (" + appliedCodeName + (kpvPromo() > 0 ? " + deals" : "") + ")" : (kpvPromo() > 0 && sitewideRate() === 0 ? "Discount (Deals)" : "Discount (10% off)");
+    if (discLabel) discLabel.textContent = appliedCodeName ? "Discount (" + appliedCodeName + (kpvPromo() > 0 ? " + deals" : "") + ")" : (kpvPromo() > 0 && sitewideRate() === 0 ? "Discount (Deals)" : "Discount (" + Math.round(sitewideRate()*100) + "% off)");
     var bulkMsg = document.getElementById("bulkMsg");
     if (bulkMsg) bulkMsg.textContent = "";
 
@@ -3036,7 +3039,7 @@ renderProducts();
 })();
 </script>
 <script>
-var SITE_VERSION = "2026-12-09a";
+var SITE_VERSION = "2026-12-21a";
 (function () {
   function check() {
     try {
