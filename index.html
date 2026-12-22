@@ -1599,6 +1599,7 @@
   var CODES_ON_RETA = ["MONI", "STAR10", "MA1"];
 
   function itemRate(id) {
+    if (id === "bigt250") return flashActive() ? 0.10 : 0;
     var eligible = NO_DISCOUNT_IDS.indexOf(id) === -1;
     if (appliedCodeName && CODE_ONLY[appliedCodeName]) {
       var rate = eligible ? sitewideRate() : 0;
@@ -1970,6 +1971,8 @@
           desc.textContent = prod.desc;
           if (prod.comingSoon) {
             priceEl.textContent = "";
+          } else if (prod.id === "bigt250" && flashActive()) {
+            priceEl.innerHTML = "<span style='text-decoration:line-through;opacity:0.45;font-weight:500;font-size:14px;margin-right:7px;'>$" + prod.price + "</span><span>$" + (Math.round(prod.price * 0.9 * 100) / 100) + "</span>";
           } else if (NO_DISCOUNT_IDS.indexOf(prod.id) !== -1 || sitewideRate() === 0) {
             priceEl.textContent = "$" + prod.price;
           } else {
@@ -3039,7 +3042,7 @@ renderProducts();
 })();
 </script>
 <script>
-var SITE_VERSION = "2026-12-21a";
+var SITE_VERSION = "2026-12-21b";
 (function () {
   function check() {
     try {
