@@ -1134,7 +1134,9 @@
   <!-- ===================== HERO ===================== -->
   <section class="hero">
     <div class="wrap">
-      <div class="hero-grid">
+      <div id="saleHero" style="display:none;margin:0 0 26px;padding:22px 20px;border:1px solid rgba(255,255,255,0.28);border-radius:16px;background:rgba(255,255,255,0.05);text-align:center;"><div style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:0.18em;color:rgba(255,255,255,0.8);">NEW YEAR'S SALE &middot; ENDS IN</div><div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 12px;"><div style="min-width:76px;padding:10px 8px;border-radius:12px;background:#fff;color:#0a0a0a;text-align:center;"><div id="saleD" style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:clamp(30px,7vw,46px);line-height:1;">00</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:11px;letter-spacing:0.14em;margin-top:4px;">DAYS</div></div><div style="min-width:76px;padding:10px 8px;border-radius:12px;background:#fff;color:#0a0a0a;text-align:center;"><div id="saleH" style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:clamp(30px,7vw,46px);line-height:1;">00</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:11px;letter-spacing:0.14em;margin-top:4px;">HRS</div></div><div style="min-width:76px;padding:10px 8px;border-radius:12px;background:#fff;color:#0a0a0a;text-align:center;"><div id="saleM" style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:clamp(30px,7vw,46px);line-height:1;">00</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:11px;letter-spacing:0.14em;margin-top:4px;">MIN</div></div><div style="min-width:76px;padding:10px 8px;border-radius:12px;background:#fff;color:#0a0a0a;text-align:center;"><div id="saleS" style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:clamp(30px,7vw,46px);line-height:1;">00</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:11px;letter-spacing:0.14em;margin-top:4px;">SEC</div></div></div><div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(34px,7vw,56px);line-height:1;letter-spacing:0.02em;">15% OFF SITEWIDE</div><div style="font-size:13px;color:rgba(255,255,255,0.65);margin-top:6px;">Applies automatically at checkout. Excludes Big T and bacteriostatic water.</div></div>
+<script>(function(){function p(n){return n<10?"0"+n:""+n}function tick(){var el=document.getElementById("saleHero");if(!el||typeof flashActive!=="function")return;if(!flashActive()){el.style.display="none";return}var s=Math.max(0,Math.floor((FLASH_END.getTime()-Date.now())/1000));document.getElementById("saleD").textContent=p(Math.floor(s/86400));document.getElementById("saleH").textContent=p(Math.floor(s%86400/3600));document.getElementById("saleM").textContent=p(Math.floor(s%3600/60));document.getElementById("saleS").textContent=p(s%60);el.style.display="block"}setInterval(tick,1000);window.addEventListener("load",tick)})();</script>
+<div class="hero-grid">
         <div>
           <p class="eyebrow">Third-party tested · Research use only</p>
           <h1>Premium Peptides.<br><span>Delivered Fast.</span></h1>
@@ -3057,7 +3059,7 @@ renderProducts();
 })();
 </script>
 <script>
-var SITE_VERSION = "2026-12-27a";
+var SITE_VERSION = "2026-12-27b";
 (function () {
   function check() {
     try {
